@@ -1,68 +1,72 @@
-import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { removeItem, updateQuantity } from './CartSlice';
-import './CartItem.css';
+import { useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { removeItem, selectCartCount, selectCartItems, updateQuantity } from './CartSlice'
+import { formatPrice } from './plants'
 
-const CartItem = ({ onContinueShopping }) => {
-  const cart = useSelector(state => state.cart.items);
-  const dispatch = useDispatch();
+function calculateTotalCost(item) {
+  return item.priceCents * item.quantity
+}
 
-  // Calculate total amount for all products in the cart
-  const calculateTotalAmount = () => {
- 
-  };
+export default function CartItem() {
+  const items = useSelector(selectCartItems)
+  const count = useSelector(selectCartCount)
+  const dispatch = useDispatch()
+  const [checkoutMessage, setCheckoutMessage] = useState(false)
 
-  const handleContinueShopping = (e) => {
-   
-  };
+  const total = items.reduce((sum, item) => sum + calculateTotalCost(item), 0)
 
-
-
-  const handleIncrement = (item) => {
-  };
-
-  const handleDecrement = (item) => {
-   
-  };
-
-  const handleRemove = (item) => {
-  };
-
-  // Calculate total cost based on quantity for an item
-  const calculateTotalCost = (item) => {
-  };
+  function changeQuantity(item, change) {
+    const quantity = item.quantity + change
+    if (quantity === 0) {
+      dispatch(removeItem(item.name))
+    } else {
+      dispatch(updateQuantity({ name: item.name, quantity }))
+    }
+  }
 
   return (
-    <div className="cart-container">
-      <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount()}</h2>
-      <div>
-        {cart.map(item => (
-          <div className="cart-item" key={item.name}>
-            <img className="cart-item-image" src={item.image} alt={item.name} />
-            <div className="cart-item-details">
-              <div className="cart-item-name">{item.name}</div>
-              <div className="cart-item-cost">{item.cost}</div>
-              <div className="cart-item-quantity">
-                <button className="cart-item-button cart-item-button-dec" onClick={() => handleDecrement(item)}>-</button>
-                <span className="cart-item-quantity-value">{item.quantity}</span>
-                <button className="cart-item-button cart-item-button-inc" onClick={() => handleIncrement(item)}>+</button>
-              </div>
-              <div className="cart-item-total">Total: ${calculateTotalCost(item)}</div>
-              <button className="cart-item-delete" onClick={() => handleRemove(item)}>Delete</button>
+    <main className="wrap shop-main">
+      <div className="page-heading">
+        <p className="eyebrow">Your order</p>
+        <h1>Shopping cart</h1>
+        <p>{count} {count === 1 ? 'plant' : 'plants'} in your cart</p>
+      </div>
+      <div className="cart-layout">
+        <section aria-label="Cart items">
+          {items.length === 0 && (
+            <div className="empty-cart">
+              <h2>Your cart is empty</h2>
+              <p>Explore the collection to find a plant for your home.</p>
             </div>
-          </div>
-        ))}
+          )}
+          {items.map((item) => (
+            <article className="cart-item" key={item.name}>
+              <img src={item.image} alt={item.name} width="112" height="112" />
+              <div className="cart-item-info">
+                <h2>{item.name}</h2>
+                <p>{formatPrice(item.priceCents)} each</p>
+                <div className="quantity" aria-label={'Quantity for ' + item.name}>
+                  <button type="button" aria-label={'Decrease quantity of ' + item.name} onClick={() => changeQuantity(item, -1)}>−</button>
+                  <span aria-live="polite">{item.quantity}</span>
+                  <button type="button" aria-label={'Increase quantity of ' + item.name} onClick={() => changeQuantity(item, 1)}>+</button>
+                </div>
+              </div>
+              <div className="cart-item-total">
+                <span>Subtotal</span>
+                <strong>{formatPrice(calculateTotalCost(item))}</strong>
+                <button className="delete" type="button" aria-label={'Delete ' + item.name} onClick={() => dispatch(removeItem(item.name))}>Delete</button>
+              </div>
+            </article>
+          ))}
+        </section>
+        <aside className="cart-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Order summary</h2>
+          <p className="cart-total"><span>Cart total</span><strong aria-live="polite">{formatPrice(total)}</strong></p>
+          <button className="button" type="button" onClick={() => setCheckoutMessage(true)}>Checkout</button>
+          <p className="checkout-status" role="status">{checkoutMessage ? 'Checkout coming soon.' : ''}</p>
+          <a className="button button-outline" href="#plants">Continue Shopping</a>
+        </aside>
       </div>
-      <div style={{ marginTop: '20px', color: 'black' }} className='total_cart_amount'></div>
-      <div className="continue_shopping_btn">
-        <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
-        <br />
-        <button className="get-started-button1">Checkout</button>
-      </div>
-    </div>
-  );
-};
-
-export default CartItem;
-
-
+    </main>
+  )
+}

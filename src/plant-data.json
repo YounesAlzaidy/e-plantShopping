@@ -1,0 +1,131 @@
+[
+  {
+    "id": "foliage",
+    "category": "Foliage favorites",
+    "description": "Leafy varieties with distinctive shapes, textures, and patterns.",
+    "plants": [
+      {
+        "name": "Snake Plant",
+        "priceCents": 1500,
+        "description": "Upright, striped leaves make this a good fit for narrow spaces.",
+        "image": "snake-plant.jpg"
+      },
+      {
+        "name": "Spider Plant",
+        "priceCents": 1200,
+        "description": "Arching striped leaves spill over the edge of a hanging pot.",
+        "image": "spider-plant.jpg"
+      },
+      {
+        "name": "Peace Lily",
+        "priceCents": 1800,
+        "description": "Glossy leaves frame its distinctive white blooms.",
+        "image": "peace-lily.jpg"
+      },
+      {
+        "name": "Boston Fern",
+        "priceCents": 2000,
+        "description": "Soft, feathery fronds suit a bright spot with extra humidity.",
+        "image": "boston-fern.jpg"
+      },
+      {
+        "name": "Rubber Plant",
+        "priceCents": 1700,
+        "description": "Broad, glossy leaves give this upright plant a sculptural shape.",
+        "image": "rubber-plant.jpg"
+      },
+      {
+        "name": "Golden Pothos",
+        "priceCents": 1600,
+        "description": "Trailing vines are ideal for a shelf or hanging planter.",
+        "image": "golden-pothos.jpg"
+      }
+    ]
+  },
+  {
+    "id": "fragrant",
+    "category": "Fragrant plants",
+    "description": "Scented flowers and foliage for a bright windowsill.",
+    "plants": [
+      {
+        "name": "Lavender",
+        "priceCents": 2000,
+        "description": "Fragrant purple flower spikes favor a sunny, well-ventilated spot.",
+        "image": "lavender.jpg"
+      },
+      {
+        "name": "Jasmine",
+        "priceCents": 1800,
+        "description": "A climbing plant with sweetly scented blooms.",
+        "image": "jasmine.jpg"
+      },
+      {
+        "name": "Rosemary",
+        "priceCents": 1500,
+        "description": "This aromatic herb has narrow leaves and a woody shape.",
+        "image": "rosemary.jpg"
+      },
+      {
+        "name": "Mint",
+        "priceCents": 1200,
+        "description": "Brush the textured green leaves to release their fresh scent.",
+        "image": "mint.jpg"
+      },
+      {
+        "name": "Lemon Balm",
+        "priceCents": 1400,
+        "description": "Crushed leaves release a mild lemon fragrance.",
+        "image": "lemon-balm.jpg"
+      },
+      {
+        "name": "Hyacinth",
+        "priceCents": 2200,
+        "description": "A seasonal bulb with dense clusters of scented flowers.",
+        "image": "hyacinth.jpg"
+      }
+    ]
+  },
+  {
+    "id": "easy",
+    "category": "Easy-care plants",
+    "description": "Dependable indoor varieties for a simple care routine.",
+    "plants": [
+      {
+        "name": "Aloe Vera",
+        "priceCents": 1400,
+        "description": "Fleshy rosettes do well on a bright sill with modest watering.",
+        "image": "aloe-vera.jpg"
+      },
+      {
+        "name": "ZZ Plant",
+        "priceCents": 2600,
+        "description": "Glossy upright stems tolerate occasional missed watering.",
+        "image": "zz-plant.jpg"
+      },
+      {
+        "name": "Cast Iron Plant",
+        "priceCents": 2300,
+        "description": "Dark green, strap-shaped leaves tolerate lower light.",
+        "image": "cast-iron-plant.jpg"
+      },
+      {
+        "name": "Echeveria",
+        "priceCents": 1100,
+        "description": "A rosette-forming succulent for a bright spot and infrequent watering.",
+        "image": "echeveria.jpg"
+      },
+      {
+        "name": "Chinese Evergreen",
+        "priceCents": 2400,
+        "description": "Patterned leaves add color in bright, indirect light.",
+        "image": "chinese-evergreen.jpg"
+      },
+      {
+        "name": "Geranium",
+        "priceCents": 1600,
+        "description": "Bright flower clusters suit a sunny indoor window.",
+        "image": "geranium.jpg"
+      }
+    ]
+  }
+]
