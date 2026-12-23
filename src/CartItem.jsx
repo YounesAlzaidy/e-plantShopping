@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { removeItem, selectCartCount, selectCartItems, updateQuantity } from './CartSlice'
+import { addItem, removeItem, selectCartCount, selectCartItems, updateQuantity } from './CartSlice'
 import { formatPrice } from './formatPrice'
+import { plantsArray } from './ProductList'
+
+const allPlants = plantsArray.flatMap(({ plants }) => plants)
 
 function calculateTotalCost(item) {
   return item.cost * item.quantity
@@ -12,8 +15,19 @@ export default function CartItem() {
   const count = useSelector(selectCartCount)
   const dispatch = useDispatch()
   const [checkoutMessage, setCheckoutMessage] = useState(false)
+  const [selectedPlant, setSelectedPlant] = useState('')
 
   const total = items.reduce((sum, item) => sum + calculateTotalCost(item), 0)
+  const availablePlants = allPlants.filter(({ name }) => !items.some((item) => item.name === name))
+  const plantToAdd = availablePlants.find(({ name }) => name === selectedPlant)
+
+  function handleAddPlant(event) {
+    event.preventDefault()
+    if (plantToAdd) {
+      dispatch(addItem(plantToAdd))
+      setSelectedPlant('')
+    }
+  }
 
   function changeQuantity(item, change) {
     const quantity = item.quantity + change
@@ -58,6 +72,21 @@ export default function CartItem() {
               </div>
             </article>
           ))}
+          {availablePlants.length > 0 && (
+            <form className="quick-add" onSubmit={handleAddPlant}>
+              <div>
+                <label htmlFor="quick-add-plant">Add another plant</label>
+                <select id="quick-add-plant" value={plantToAdd?.name ?? ''}
+                  onChange={(event) => setSelectedPlant(event.target.value)}>
+                  <option value="">Select a plant</option>
+                  {availablePlants.map(({ name, cost }) => (
+                    <option key={name} value={name}>{name} · {formatPrice(cost)}</option>
+                  ))}
+                </select>
+              </div>
+              <button className="button" type="submit" disabled={!plantToAdd}>Add to Cart</button>
+            </form>
+          )}
         </section>
         <aside className="cart-summary" aria-labelledby="summary-title">
           <h2 id="summary-title">Order summary</h2>

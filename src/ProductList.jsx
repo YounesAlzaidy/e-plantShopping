@@ -5,7 +5,8 @@ import { formatPrice } from './formatPrice'
 
 const imageBase = import.meta.env.BASE_URL + 'plants/'
 // Plant costs are stored in USD cents.
-const plantsArray = [
+// eslint-disable-next-line react-refresh/only-export-components -- The cart quick-add form shares this catalog.
+export const plantsArray = [
   {
     id: 'foliage',
     category: 'Foliage favorites',

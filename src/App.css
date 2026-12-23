@@ -95,6 +95,10 @@ img { display: block; max-width: 100%; }
 .cart-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 18px 0; padding-top: 12px; border-top: 1px solid var(--line); }
 .cart-total strong { color: var(--green); font-size: 1.3rem; }
 .cart-summary .button { width: 100%; }
+.quick-add { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 16px; }
+.quick-add > div { flex: 1 1 205px; }
+.quick-add label { display: block; margin-bottom: 5px; font-size: .88rem; font-weight: 700; }
+.quick-add select { width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
 .checkout-status { margin: 7px 0 9px; min-height: 1.45rem; color: var(--green); font-size: .9rem; }
 .empty-cart p { margin-top: 5px; color: var(--muted); }
 @media (max-width: 850px) {
