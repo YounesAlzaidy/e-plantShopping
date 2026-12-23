@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { removeItem, selectCartCount, selectCartItems, updateQuantity } from './CartSlice'
-import { formatPrice } from './plants'
+import { formatPrice } from './formatPrice'
 
 function calculateTotalCost(item) {
-  return item.priceCents * item.quantity
+  return item.cost * item.quantity
 }
 
 export default function CartItem() {
@@ -44,7 +44,7 @@ export default function CartItem() {
               <img src={item.image} alt={item.name} width="112" height="112" />
               <div className="cart-item-info">
                 <h2>{item.name}</h2>
-                <p>{formatPrice(item.priceCents)} each</p>
+                <p>{formatPrice(item.cost)} each</p>
                 <div className="quantity" aria-label={'Quantity for ' + item.name}>
                   <button type="button" aria-label={'Decrease quantity of ' + item.name} onClick={() => changeQuantity(item, -1)}>−</button>
                   <span aria-live="polite">{item.quantity}</span>
